@@ -6,7 +6,7 @@ Built with **Next.js (App Router)**, **Tailwind CSS v4**, **TypeScript** and **G
 It is a menu site, not a shop. There is no cart, no checkout and no ordering flow. The only job of
 the page is to make the food look good and tell people where to find the restaurant.
 
-- **Live demo:** https://olive-and-ember.vercel.app
+- **Live demo:** https://olive-and-ember-six.vercel.app
 - **License:** MIT (see `LICENSE`)
 
 ## Run it locally
