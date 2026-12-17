@@ -56,15 +56,15 @@ export function Header() {
           aria-expanded={menuOpen}
           aria-label="Toggle navigation"
         >
-          <span className="relative block h-3 w-4">
+          <span className="relative block h-4 w-4">
             <span
-              className={`absolute left-0 h-[1.5px] w-4 bg-current transition-transform ${
-                menuOpen ? "top-1.5 rotate-45" : "top-0"
+              className={`absolute left-0 h-[1.5px] w-4 bg-current transition-transform duration-200 ${
+                menuOpen ? "top-1/2 rotate-45" : "top-[5px]"
               }`}
             />
             <span
-              className={`absolute left-0 h-[1.5px] w-4 bg-current transition-transform ${
-                menuOpen ? "top-1.5 -rotate-45" : "top-3"
+              className={`absolute left-0 h-[1.5px] w-4 bg-current transition-transform duration-200 ${
+                menuOpen ? "top-1/2 -rotate-45" : "top-[10px]"
               }`}
             />
           </span>

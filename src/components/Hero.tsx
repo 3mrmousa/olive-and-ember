@@ -128,7 +128,7 @@ export function Hero() {
 
           <div
             ref={calloutRef}
-            className="absolute -bottom-8 left-4 w-[230px] rounded-3xl border border-olive/10 bg-cream p-5 shadow-soft sm:-left-8"
+            className="relative mt-5 w-full rounded-3xl border border-olive/10 bg-cream p-5 shadow-soft sm:absolute sm:-bottom-8 sm:-left-8 sm:mt-0 sm:w-[230px]"
           >
             <p className="font-display text-lg leading-snug text-ink">{hero.callout.title}</p>
             <p className="mt-2 text-xs leading-relaxed text-muted">{hero.callout.text}</p>

@@ -5,9 +5,11 @@ import type { Dish } from "@/types";
 
 type DishCardProps = {
   dish: Dish;
+  /** A wide card takes the full row: photo on one side, details on the other. */
+  wide?: boolean;
 };
 
-export function DishCard({ dish }: DishCardProps) {
+export function DishCard({ dish, wide = false }: DishCardProps) {
   const macros = [
     { label: "kcal", value: dish.macros.kcal },
     { label: "protein", value: `${dish.macros.protein} g` },
@@ -18,14 +20,20 @@ export function DishCard({ dish }: DishCardProps) {
   return (
     <article
       data-dish
-      className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-olive/10 bg-white/70 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift"
+      className={`group flex flex-col overflow-hidden rounded-[1.75rem] border border-olive/10 bg-white/70 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift ${
+        wide ? "md:col-span-2 md:grid md:grid-cols-2" : ""
+      }`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div
+        className={`relative overflow-hidden ${
+          wide ? "aspect-[4/3] md:aspect-auto md:min-h-[340px]" : "aspect-[4/3]"
+        }`}
+      >
         <Image
           src={dish.image}
           alt={dish.name}
           fill
-          sizes="(min-width: 1280px) 360px, (min-width: 640px) 45vw, 92vw"
+          sizes={wide ? "(min-width: 768px) 560px, 92vw" : "(min-width: 768px) 560px, 92vw"}
           className="object-cover transition duration-700 group-hover:scale-[1.06]"
         />
         {dish.badges.length > 0 ? (
@@ -40,9 +48,11 @@ export function DishCard({ dish }: DishCardProps) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl leading-snug text-ink">{dish.name}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{dish.description}</p>
+      <div className={`flex flex-col p-6 ${wide ? "md:justify-center md:p-10" : "flex-1"}`}>
+        <div className={wide ? "" : "flex-1"}>
+          <h3 className="font-display text-xl leading-snug text-ink">{dish.name}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{dish.description}</p>
+        </div>
 
         <dl className="mt-5 grid grid-cols-4 gap-2 border-t border-olive/10 pt-4">
           {macros.map((macro) => (

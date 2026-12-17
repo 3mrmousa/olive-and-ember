@@ -65,9 +65,17 @@ export function MenuSection() {
                   <h3 className="font-display text-2xl text-ink sm:text-3xl">{category.name}</h3>
                   <p className="max-w-md text-sm text-muted">{category.blurb}</p>
                 </div>
-                <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                  {categoryDishes.map((dish) => (
-                    <DishCard key={dish.id} dish={dish} />
+                <div className="mt-6 grid gap-6 md:grid-cols-2">
+                  {categoryDishes.map((dish, index) => (
+                    <DishCard
+                      key={dish.id}
+                      dish={dish}
+                      wide={
+                        categoryDishes.length > 1 &&
+                        categoryDishes.length % 2 === 1 &&
+                        index === categoryDishes.length - 1
+                      }
+                    />
                   ))}
                 </div>
               </div>
