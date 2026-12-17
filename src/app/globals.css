@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Design tokens. Change a colour or a font here and the whole site follows. */
+@theme {
+  --color-cream: #fbf5e9;
+  --color-sand: #f2e6d0;
+  --color-olive: #4e5d33;
+  --color-olive-deep: #2f3a1e;
+  --color-ember: #c2531e;
+  --color-ember-soft: #e6874c;
+  --color-ink: #221e19;
+  --color-muted: #6f6a5f;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --shadow-soft: 0 18px 40px -30px rgba(47, 58, 30, 0.45);
+  --shadow-lift: 0 34px 60px -38px rgba(47, 58, 30, 0.55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: var(--color-cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Keeps the category chips scrollable on phones without a visible scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
